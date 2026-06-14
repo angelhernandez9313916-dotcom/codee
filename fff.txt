@@ -1,0 +1,138 @@
+LABORATORIO ROCKY LINUX
+
+========================================
+PRACTICA 1 - INSTALACION DEL SISTEMA
+========================================
+
+# Verificar sistema instalado
+hostnamectl
+
+cat /etc/os-release
+
+========================================
+PRACTICA 2 - CONFIGURACION DE RED
+========================================
+
+# Ver interfaces de red
+ip addr
+
+# Ver estado de dispositivos
+nmcli device status
+
+# Ver conexiones disponibles
+nmcli connection show
+
+# Probar conectividad
+ping google.com -c 4
+
+# Configurar DHCP
+sudo nmcli connection modify ens160 ipv4.method auto
+
+sudo nmcli connection up ens160
+
+# Configurar DNS Google
+sudo nmcli connection modify ens160 ipv4.dns "8.8.8.8 8.8.4.4"
+
+sudo nmcli connection up ens160
+
+# Verificar DNS
+cat /etc/resolv.conf
+
+# Ver puerta de enlace
+ip route
+
+# Configuración mediante interfaz gráfica de terminal
+sudo nmtui
+
+# Ver archivos de configuración de red
+ls /etc/NetworkManager/system-connections/
+
+========================================
+PRACTICA 3 - GESTION DE USUARIOS Y GRUPOS
+========================================
+
+# Crear usuario principal
+sudo useradd ange0
+
+# Asignar contraseña
+sudo passwd ange0
+
+# Agregar al grupo administrador
+sudo usermod -aG wheel ange0
+
+# Verificar grupos
+groups ange0
+
+# Crear grupo guest
+sudo groupadd guest
+
+# Crear usuario invitado
+sudo useradd invitado
+
+# Asignar contraseña
+sudo passwd invitado
+
+# Agregar usuario al grupo guest
+sudo usermod -aG guest invitado
+
+# Verificar grupos
+groups invitado
+
+# Eliminar usuario invitado
+sudo userdel -r invitado
+
+# Eliminar grupo guest
+sudo groupdel guest
+
+========================================
+PRACTICA 4 - GESTION DE PERMISOS
+========================================
+
+# Crear carpeta
+mkdir materia
+
+# Entrar a la carpeta
+cd materia
+
+# Crear archivo con VI
+vi estudiante.txt
+
+# Ver contenido
+cat estudiante.txt
+
+# Permisos para propietario
+chmod 700 estudiante.txt
+
+# Ver permisos
+ls -l
+
+# Permisos para grupo propietario
+chmod 070 estudiante.txt
+
+# Ver permisos nuevamente
+ls -l
+
+# Volver al directorio anterior
+cd ..
+
+# Crear segunda carpeta
+mkdir materia2
+
+# Copiar archivo
+cp materia/estudiante.txt materia2/
+
+# Verificar copia
+ls materia2
+
+# Eliminar carpeta original
+rm -r materia
+
+# Verificar resultado
+ls
+
+========================================
+CONTENIDO DE estudiante.txt
+========================================
+
+Nombre: ange0
+Matricula: TU_MATRICULA
